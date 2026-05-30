@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Component UI</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background: #f4f7f6; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+        .card { background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); padding: 30px; max-width: 500px; width: 100%; text-align: center; transition: all 0.3s ease; }
+        h1 { color: #333; margin-bottom: 10px; font-size: 24px; }
+        p { color: #666; margin-bottom: 20px; font-size: 15px; }
+        input { width: 100%; padding: 12px; margin-bottom: 15px; border: 2px solid #ddd; border-radius: 6px; font-size: 16px; outline: none; transition: border-color 0.3s; }
+        input:focus { border-color: #007bff; }
+        button { background: #007bff; color: white; border: none; padding: 12px 24px; font-size: 16px; border-radius: 6px; cursor: pointer; width: 100%; font-weight: bold; }
+        button:hover { background: #0056b3; }
+        #output { margin-top: 15px; font-weight: 600; color: #28a745; min-height: 20px; }
+        
+        /* Responsive Media Query Breakpoint */
+        @media (max-width: 480px) {
+            .card { padding: 20px; }
+            h1 { font-size: 20px; }
+            button { padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Dynamic UI Component</h1>
+        <p>Enter your text below to test real-time client-side input handling processing.</p>
+        <input type="text" id="userInput" placeholder="Type something custom...">
+        <button id="actionBtn">Process Input</button>
+        <div id="output"></div>
+    </div>
+
+    <script>
+        // Native JavaScript input handling logic without third-party dependencies
+        const inputField = document.getElementById('userInput');
+        const actionButton = document.getElementById('actionBtn');
+        const outputDiv = document.getElementById('output');
+
+        actionButton.addEventListener('click', () => {
+            const text = inputField.value.trim();
+            if(text === "") {
+                outputDiv.style.color = "#dc3545";
+                outputDiv.textContent = "Error: Input string cannot be empty.";
+            } else {
+                outputDiv.style.color = "#28a745";
+                outputDiv.textContent = `Processed successfully: "${text.toUpperCase()}"`;
+            }
+        });
+    </script>
+</body>
+</html>
